@@ -1,8 +1,8 @@
 // 演出の進行。できごとに合わせて、龍・文字・絵・音を順に出す。
-import { Stage, Dragon, makePath, loopPath, loadTextures, COLORS } from "../fx/stage.js?v=f3aac98";
-import { rankOf } from "../engine/score.js?v=f3aac98";
-import { play } from "./sound.js?v=f3aac98";
-import { sleep, yen, mini } from "./view.js?v=f3aac98";
+import { Stage, Dragon, makePath, loopPath, loadTextures, COLORS } from "../fx/stage.js?v=e76fa69";
+import { rankOf } from "../engine/score.js?v=e76fa69";
+import { play } from "./sound.js?v=e76fa69";
+import { sleep, yen, mini } from "./view.js?v=e76fa69";
 const $ = (s) => document.querySelector(s);
 const ART = [["四暗刻", "suuankou"], ["国士", "kokushi"], ["大三元", "sangen"], ["字一色", "tsuuiisou"], ["緑一色", "ryuuiisou"], ["清老頭", "chinroutou"], ["九蓮", "chuuren"], ["四喜", "suushi"], ["四槓子", "suukantsu"], ["天和", "tenhou"], ["地和", "tenhou"]];
 const artOf = (n) => ART.find(([k]) => n.includes(k))?.[1];
@@ -83,6 +83,8 @@ export class Director {
     c.classList.add("bye"); await sleep(220); c.className = ""; c.onclick = null;
   }
   async out(seat) { const q = this.v.plateAt(seat); play("out"); this.petGone(seat); this.over.ok && (this.over.burst(q.x, q.y, { n: 160, col: [1, 0.25, 0.1], power: 620, size: 18 }), this.over.ring(q.x, q.y, { r: 300, col: [1, 0.3, 0.1] })); this.v.pop(seat, "撃沈", "sunk"); this.shake(1); await this.wait(900); }
+  /** 東風戦・半荘戦の、局の名前 */
+  round(name) { if (!name) return this.wait(0); const e = document.createElement("div"); e.className = "round"; e.innerHTML = `<b>${name}</b>`; $("#over").append(e); setTimeout(() => e.remove(), 1500); play("riichi", { gain: 0.35 }); return this.wait(1300); }
   /** 対局のはじめ: 龍が卓を横切る */
   async opening() { play("start", { gain: 0.9 }); if (!this.ready) return this.wait(500); const L = this.v.L, M = Math.min(L.W, L.H), y = L.cy, d = new Dragon(this.over, { who: "kuro", size: M * 0.085, up: 1, glow: 0.7, long: 15, speed: (L.W + M * 1.4) / (0.95 * this.pace), path: makePath([{ x: -M * 0.7, y: y + M * 0.3 }, { x: L.W * 0.15, y: y + M * 0.12, z: 60 }, { x: L.W * 0.5, y: y - M * 0.12, z: 160 }, { x: L.W * 0.85, y: y + M * 0.06, z: 100 }, { x: L.W + M * 0.5, y: y - M * 0.3 }, { x: L.W + M * 1.6, y: y - M * 0.5 }]) }); d.each = (dt) => this.over.trail(d, dt, COLORS.kuro.glow, 1.5); this.over.wake(); await this.wait(1250); }
   /** タイトルの火の粉 */

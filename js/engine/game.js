@@ -1,19 +1,19 @@
 // 1局の進行。画面もコンピュータも、ここの legal(席) を見て act(席, 手) を呼ぶだけ。
 // 決まり: フリテンなし・親の区別なし。アガっても続く（アガった人は手が固定＝龍化）。人数・チー・ドラ・しばりなどは options.js の設定しだい。
 // 山がなくなるか、残り1人になったら終わり。
-import { DRAGON, PEI, kindOf, tally, sortIds, rng, isRed, inPlay } from "./tiles.js?v=f3aac98";
-import { waits, complete } from "./shape.js?v=f3aac98";
-import { evaluate, pointsOf } from "./score.js?v=f3aac98";
-import { deal } from "./deal.js?v=f3aac98";
-import { norm } from "./options.js?v=f3aac98";
+import { DRAGON, PEI, kindOf, tally, sortIds, rng, isRed, inPlay } from "./tiles.js?v=e76fa69";
+import { waits, complete } from "./shape.js?v=e76fa69";
+import { evaluate, pointsOf } from "./score.js?v=e76fa69";
+import { deal } from "./deal.js?v=e76fa69";
+import { norm } from "./options.js?v=e76fa69";
 
 export class Game {
-  constructor({ seed = (Math.random() * 2 ** 32) >>> 0, points, dealer = 0, opt } = {}) {
-    this.opt = norm(opt); points ??= this.opt.points; const n = this.opt.seats;
-    this.seed = seed; this.rnd = rng(seed); this.dealer = dealer %= n; this.events = []; this.start0 = points;
+  constructor({ seed = (Math.random() * 2 ** 32) >>> 0, points, dealer = 0, round = 27, opt } = {}) { // points: 全員同じ数か、席ごとのならび / round: 場の風（27東・28南）
+    this.opt = norm(opt); points ??= this.opt.points; const n = this.opt.seats, have = (i) => (Array.isArray(points) ? points[i] : points);
+    this.seed = seed; this.rnd = rng(seed); this.dealer = dealer %= n; this.events = []; this.round = round;
     const { hands, wall } = deal(this.rnd, this.opt);
     this.wall = wall; this.dora = []; this.ura = []; this.uraOpen = false; while (this.dora.length < this.opt.dora) this.addDora();
-    this.p = hands.map((h, i) => ({ seat: i, hand: sortIds(h), melds: [], river: [], kita: [], drawn: null, points, wins: [], winTiles: [], locked: false, riichi: false, double: false, ippatsu: false, out: false, wind: 27 + ((i - dealer + n) % n), acted: false, rinshan: false, ban: null }));
+    this.p = hands.map((h, i) => ({ seat: i, hand: sortIds(h), melds: [], river: [], kita: [], drawn: null, points: have(i), wins: [], winTiles: [], locked: false, riichi: false, double: false, ippatsu: false, out: false, wind: 27 + ((i - dealer + n) % n), round, acted: false, rinshan: false, ban: null }));
     this.phase = "start"; this.turn = dealer; this.calls = 0; this.last = null; this.pending = null; this.combo = 0;
   }
   get n() { return this.p.length; }
@@ -33,7 +33,7 @@ export class Game {
   }
   end(why) { this.phase = "end"; this.pending = null; const rank = this.p.slice().sort((a, b) => b.points - a.points || a.wind - b.wind).map((p) => p.seat); this.result = { why, rank }; this.emit("end", this.result); }
 
-  ctx(p, x) { return { seat: p.wind, round: 27, dora: this.dora, riichi: p.riichi, double: p.double, ippatsu: p.ippatsu, last: !this.wall.length, ren: p.wins.length, kita: p.kita.length, tan: this.opt.tan, min: this.minOf(p), ...x }; }
+  ctx(p, x) { return { seat: p.wind, round: this.round, dora: this.dora, riichi: p.riichi, double: p.double, ippatsu: p.ippatsu, last: !this.wall.length, ren: p.wins.length, kita: p.kita.length, tan: this.opt.tan, min: this.minOf(p), ...x }; }
   /** 翻数しばりは、はじめのアガりだけ（龍化したあとは何翻でもよい） */
   minOf(p) { return p.wins.length ? 1 : this.opt.min; }
   redIn(ids, melds) { let n = 0; for (const id of ids) if (isRed(id, this.opt.red)) n++; for (const m of melds) for (const id of m.ids || []) if (isRed(id, this.opt.red)) n++; return n; }

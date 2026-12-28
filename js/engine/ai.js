@@ -1,7 +1,7 @@
 // コンピュータの打ち方と、人へのおすすめ。「どの役まであと何枚か」×「その役の点」で手のよさを測る。
-import { DRAGON, kindOf, tally, isYaochu, isHonor, isRed, inPlay } from "./tiles.js?v=f3aac98";
-import { need, needPairs, needKokushi, needWith, needChuuren, waits } from "./shape.js?v=f3aac98";
-import { evaluate, pointsOf } from "./score.js?v=f3aac98";
+import { DRAGON, kindOf, tally, isYaochu, isHonor, isRed, inPlay } from "./tiles.js?v=e76fa69";
+import { need, needPairs, needKokushi, needWith, needChuuren, waits } from "./shape.js?v=e76fa69";
+import { evaluate, pointsOf } from "./score.js?v=e76fa69";
 
 /** 手の目ざせる役。[{name, dist: あと何枚でアガりか, value: だいたいの点}]。o: { min: 翻数しばり, tan, seats } */
 export const ruleOf = (g, p) => ({ min: g.minOf(p), tan: g.opt.tan, seats: g.opt.seats });
@@ -9,7 +9,7 @@ const PLAIN = { min: 1, tan: 1, seats: 4 }, YM = 99;
 export function plans(c, w, melds, p, o = PLAIN) {
   const n = melds.length, mk = melds.map((m) => m.k), closed = melds.every((m) => m.t === "ankan"), out = [];
   const add = (name, d, value, han) => { d -= w; if (han < o.min) value *= Math.pow(0.25, o.min - han); if (d < 12) out.push({ name, dist: Math.max(0, d), value, short: han < o.min }); }; // しばりにとどかない役は、値打ちを大きく下げる
-  const suitsOf = new Set(mk.filter((k) => k < 27).map((k) => (k / 9) | 0)), hon = mk.some(isHonor), any = need(c, n), runs = melds.filter((m) => m.t === "chi"), y = melds.filter((m) => m.k >= 31 || m.k === 27 || m.k === p.wind).length;
+  const suitsOf = new Set(mk.filter((k) => k < 27).map((k) => (k / 9) | 0)), hon = mk.some(isHonor), any = need(c, n), runs = melds.filter((m) => m.t === "chi"), y = melds.filter((m) => m.k >= 31 || m.k === p.round || m.k === p.wind).length;
   const yakuMeld = y > 0;
   if (closed || yakuMeld) add(closed ? "立直" : "役牌", any, closed ? 2600 : 2000, closed ? 1 : y);
   if ((closed || o.tan) && !melds.some((m) => (m.t === "chi" ? m.k % 9 === 0 || m.k % 9 === 6 : isYaochu(m.k)))) add("断么九", need(c, n, "tanyao", [0, 1, 2]), closed ? 4000 : 2000, closed ? 2 : 1);
@@ -20,7 +20,7 @@ export function plans(c, w, melds, p, o = PLAIN) {
     add("混一色", need(c, n, "any", [s, 3]), closed ? 8000 : 6000, closed ? 4 : 2 + y);
     if (!hon && !(o.seats === 3 && !s)) { add("清一色", need(c, n, "any", [s]), closed ? 16000 : 12000, closed ? 7 : 5); if (!n) add("九蓮宝燈", needChuuren(c, s), 36000, YM); }
   }
-  for (const k of [31, 32, 33, 27, p.wind]) if (!closed && !yakuMeld && c[k] >= 2) add("役牌", needWith(c, n, mk, [k]), 2500, 1);
+  for (const k of [31, 32, 33, p.round, p.wind]) if (!closed && !yakuMeld && c[k] >= 2) add("役牌", needWith(c, n, mk, [k]), 2500, 1);
   if (c[31] + c[32] + c[33] + mk.filter((k) => k >= 31).length * 3 >= 4) add("大三元", needWith(c, n, mk, [31, 32, 33]), 34000, YM);
   let wd = 0; for (let k = 27; k < 31; k++) wd += c[k]; wd += mk.filter((k) => k >= 27 && k < 31).length * 3;
   if (wd >= 5) { add("大四喜", needWith(c, n, mk, [27, 28, 29, 30]), 66000, YM); for (let k = 27; k < 31; k++) if (!mk.includes(k)) add("小四喜", needWith(c, n, mk, [27, 28, 29, 30].filter((x) => x !== k), [k]), 33000, YM); }

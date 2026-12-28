@@ -1,5 +1,5 @@
 // 牌の絵柄（自作の SVG）。最初に1回 <symbol> を入れて、牌は <use> で呼ぶ。大きさは 60×84。
-import { DRAGON, kindOf, nameOf, isRed } from "../engine/tiles.js?v=f3aac98";
+import { DRAGON, kindOf, nameOf, isRed } from "../engine/tiles.js?v=e76fa69";
 const B = "#1f4e9c", R = "#c0202b", G = "#13703c", K = "#16161c";
 const dot = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${r * 0.74}" fill="#fff8e6"/><circle cx="${x}" cy="${y}" r="${r * 0.56}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${r * 0.2}" fill="#fff8e6"/>`;
 const PIN = [

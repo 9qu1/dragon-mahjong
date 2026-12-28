@@ -1,10 +1,10 @@
 // 卓の見た目。できごと（events）を1つずつ受けて、牌の置き場所だけを持つ。点や役の計算はしない。
-import { kindOf, DRAGON, sortIds, nameOf } from "../engine/tiles.js?v=f3aac98";
-import { makeTile, mini, paint } from "./tile-art.js?v=f3aac98";
+import { kindOf, DRAGON, sortIds, nameOf } from "../engine/tiles.js?v=e76fa69";
+import { makeTile, mini, paint } from "./tile-art.js?v=e76fa69";
 const $ = (s) => document.querySelector(s);
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export const yen = (n) => n.toLocaleString("ja-JP");
-const ANG = [0, -90, 180, 90];
+const ANG = [0, -90, 180, 90], long = (n) => { const l = yen(n).length; return "pt" + (l > 10 ? " l11" : l > 9 ? " l10" : l > 8 ? " l9" : ""); }; // 100万点をこえたら、字を小さくして札に収める
 
 export class View {
   constructor(me, who) {
@@ -49,7 +49,7 @@ export class View {
   reset(g) {
     const own = (id) => (id < 0 ? this.fake() : id); if (this.askNow) this.cancelAsk(); this.red = g.opt.red; this.dora = [];
     this.box.innerHTML = ""; this.el.clear(); this.sel = null; this.v = g.p.map((p) => ({ hand: p.hand.map(own), drawn: p.drawn === null || g.phase === "start" ? null : own(p.drawn), river: p.river.filter((o) => !o.gone).map((o) => ({ id: o.id, riichi: o.riichi, last: false })), melds: p.melds.map((m) => ({ t: m.t, k: m.k, ids: [...m.ids] })), kita: p.kita.slice(), hot: [], out: p.out, locked: p.locked })); this.left = g.wall.length;
-    const names = g.p.map((p) => p); $("#plates").innerHTML = names.map((p) => `<div class="plate p-${this.who[p.seat].id}${p.seat === this.me ? " me" : ""}" data-seat="${p.seat}"><i class="fire"></i><img src="img/face-${this.who[p.seat].id}.webp" alt=""><div><b class="${this.who[p.seat].name.length > 5 ? "long" : ""}">${this.who[p.seat].name}<small>${"東南西北"[p.wind - 27]}</small><small class="who"></small></b><span class="pt">${yen(p.points)}</span><span class="nuki"></span></div><em class="cnt"></em><span class="hot"></span><u class="tag"></u></div>`).join("");
+    const names = g.p.map((p) => p); $("#plates").innerHTML = names.map((p) => `<div class="plate p-${this.who[p.seat].id}${p.seat === this.me ? " me" : ""}" data-seat="${p.seat}"><i class="fire"></i><img src="img/face-${this.who[p.seat].id}.webp" alt="">${this.who[p.seat].rank ? `<img class="emb" src="img/rank-${this.who[p.seat].rank}.webp" alt="">` : ""}<div><b class="${this.who[p.seat].name.length > 5 ? "long" : ""}">${this.who[p.seat].name}<small>${"東南西北"[p.wind - 27]}</small><small class="who"></small></b><span class="${long(p.points)}">${yen(p.points)}</span><span class="nuki"></span></div><em class="cnt"></em><span class="hot"></span><u class="tag"></u></div>`).join("");
     this.pts = g.p.map((p) => p.points); this.layout();
     for (const v of this.v) for (const id of [...v.hand, ...v.river.map((o) => o.id), ...v.melds.flatMap((m) => m.ids)]) this.tile(id);
     this.sync(true); this.setDora(g.dora); this.setUra(g.uraOpen ? g.ura : null); g.p.forEach((p) => this.setKita(p.seat)); this.setLeft(g.wall.length); g.p.forEach((p) => p.wins.forEach((w) => this.addHot(p.seat, w.id))); if (g.phase === "act") this.setTurn(g.turn);
@@ -91,7 +91,7 @@ export class View {
   setLeft(n) { this.left = n; $("#left").textContent = n; $("#mid").classList.toggle("few", n <= 12); }
   setTurn(s) { document.querySelectorAll(".plate").forEach((p) => p.classList.toggle("turn", +p.dataset.seat === s)); }
   setPoints(points, pay) {
-    points.forEach((v, s) => { const e = document.querySelector(`.plate[data-seat="${s}"] .pt`), from = this.pts[s]; if (v === from) return; const t0 = performance.now(), dur = 500; const f = (t) => { const k = Math.min(1, (t - t0) / dur); e.textContent = yen(Math.round((from + (v - from) * k) / 100) * 100); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+    points.forEach((v, s) => { const e = document.querySelector(`.plate[data-seat="${s}"] .pt`), from = this.pts[s]; if (v === from) return; e.className = long(Math.max(v, from)); const t0 = performance.now(), dur = 500; const f = (t) => { const k = Math.min(1, (t - t0) / dur); e.textContent = yen(Math.round((from + (v - from) * k) / 100) * 100); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
     this.pts = points.slice(); if (pay) pay.forEach((v, s) => v && this.pop(s, (v > 0 ? "+" : "−") + yen(Math.abs(v)), v > 0 ? "gain" : "loss"));
   }
   pop(seat, text, cls) { const q = this.plateAt(seat), e = document.createElement("div"); e.className = "pop " + cls; e.textContent = text; e.style.left = q.x + "px"; e.style.top = q.y - 26 + "px"; $("#over").append(e); setTimeout(() => e.remove(), 1500); }

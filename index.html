@@ -2,17 +2,17 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<script>window.kazoe=function(){(kazoe.q=kazoe.q||[]).push(arguments)};if(location.hostname==="9qu1.com"){var kz=document.createElement("script");kz.src="/kazoe.js?v=f3aac98";kz.async=true;document.head.appendChild(kz)}</script><!-- 開かれた・遊ばれた回数だけ数える -->
+<script>window.kazoe=function(){(kazoe.q=kazoe.q||[]).push(arguments)};if(location.hostname==="9qu1.com"){var kz=document.createElement("script");kz.src="/kazoe.js?v=e76fa69";kz.async=true;document.head.appendChild(kz)}</script><!-- 開かれた・遊ばれた回数だけ数える -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="build" content="f3aac98">
+<meta name="build" content="e76fa69">
 <meta name="cfio-endpoint" content="https://dragon-mahjong.nakamido.workers.dev">
-<title>ドラゴン麻雀｜アガっても、終わらない。1局勝負の派手な麻雀</title>
-<meta name="description" content="役はふつうの麻雀のまま、何にでもなる「龍牌」が入り、アガっても対局が続く1局勝負の麻雀。コンピュータ戦と、合言葉で集まる友達との対戦。4人・3人、ブラウザだけで無料で遊べます。">
+<title>ドラゴン麻雀｜アガっても、終わらない。無料のオンライン麻雀</title>
+<meta name="description" content="役はふつうの麻雀のまま、何にでもなる「龍牌」が入り、アガっても対局が続く麻雀。1局・東風戦・半荘戦。コンピュータ戦、だれかと打つオンライン対戦、友達との部屋。ランクと名刺つき。4人・3人、ブラウザだけで無料で遊べます。">
 <link rel="canonical" href="https://9qu1.com/dragon-mahjong/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ドラゴン麻雀">
 <meta property="og:title" content="ドラゴン麻雀｜アガっても、終わらない。">
-<meta property="og:description" content="役はふつうの麻雀のまま、何にでもなる「龍牌」が入り、アガっても対局が続く1局勝負の麻雀。コンピュータ戦と、合言葉で集まる友達との対戦。4人・3人、ブラウザだけで無料で遊べます。">
+<meta property="og:description" content="役はふつうの麻雀のまま、何にでもなる「龍牌」が入り、アガっても対局が続く麻雀。1局・東風戦・半荘戦。コンピュータ戦、だれかと打つオンライン対戦、友達との部屋。ランクと名刺つき。4人・3人、ブラウザだけで無料で遊べます。">
 <meta property="og:url" content="https://9qu1.com/dragon-mahjong/">
 <meta property="og:image" content="https://9qu1.com/dragon-mahjong/ogp.jpg">
 <meta property="og:image:width" content="1200">
@@ -24,13 +24,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&family=Yuji+Boku&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=f3aac98">
+<link rel="stylesheet" href="css/style.css?v=e76fa69">
 </head>
 <body>
 <div id="app">
   <div id="felt"></div>
   <canvas id="fx0"></canvas>
-  <div id="mid"><div><small>のこり</small><b id="left">0</b></div><div id="dorabox"><small>ドラ</small><span id="dora"></span></div><div id="urabox" hidden><small>裏</small><span id="ura"></span></div><b id="clock"></b></div>
+  <div id="mid"><em id="round"></em><div><small>のこり</small><b id="left">0</b></div><div id="dorabox"><small>ドラ</small><span id="dora"></span></div><div id="urabox" hidden><small>裏</small><span id="ura"></span></div><b id="clock"></b></div>
   <div id="tiles"></div>
   <div id="plates"></div>
   <div id="low"><div id="tbar"></div><div id="hint" aria-live="polite"></div><div id="acts"></div><button id="nocall">鳴かない設定です <b>もどす</b></button></div>
@@ -41,13 +41,15 @@
 <div id="over"></div>
 <div id="flash"></div>
 <section id="title" class="on">
-  <div class="in"><img id="logo" src="img/logo.webp" alt="ドラゴン麻雀"><p>アガっても、終わらない。</p><div class="btns"><button class="gold" id="play">コンピュータと対局</button><button id="friends">友達と対戦</button><button id="how">遊び方</button><button id="snd0">音量</button></div></div>
+  <div class="in"><img id="logo" src="img/logo.webp" alt="ドラゴン麻雀"><p>アガっても、終わらない。</p><button id="mine" aria-label="自分のランクと名刺"></button><div class="btns"><button class="gold" id="play">コンピュータと対局</button><button class="gold" id="match">オンライン対戦</button><button id="friends">友達と部屋で対戦</button><button id="tocard">名刺を作る</button><button id="how">遊び方</button><button id="snd0">音量</button></div></div>
   <footer>声 VOICEVOX:麒ヶ島宗麟・玄野武宏・剣崎雌雄・ちび式じい <button id="who">クレジット</button></footer>
 </section>
 <section id="lobby"><div class="box"></div></section>
+<section id="between"></section>
 <section id="result"></section>
+<section id="card"><div class="box"></div></section>
 <section id="rules"><div class="box"><h2>遊び方</h2><ul>
-<li><b>役はふつうの麻雀と同じ。</b>4人か3人で、1局だけの勝負です。人数や決まりは「対局の設定」で変えられます。</li>
+<li><b>役はふつうの麻雀と同じ。</b>4人か3人で打ちます。人数や長さ、決まりは「対局の設定」で変えられます。</li>
 <li><b>龍牌はオールマイティ。</b>はじめの設定では、山に人数より1枚少ない数だけ入っています。引いた人だけが使えて、どの牌の代わりにもなり、ドラ1つ分にもなります。捨てることも、鳴くときに使うこともできません。</li>
 <li><b>アガっても続きます。</b>1回アガると「龍化」して手が固定。同じ待ちで何度でもアガれます。</li>
 <li><b>連龍。</b>アガるたびに、次のアガりが1翻ずつ高くなります。</li>
@@ -58,7 +60,10 @@
 <li>ツモは、ほかの全員から半分ずつもらいます。親の区別はありません。</li>
 <li>点は翻だけで決まります。1翻1,000／2翻2,000／3翻4,000／満貫8,000／跳満12,000／倍満16,000／三倍満24,000／役満32,000（役満は重なります）</li>
 <li>アガっても手牌は見せません。代わりに<b>アガった牌が「危険」として顔の近くに並びます。</b>捨てるとまたロンされます。ほかの待ちは、自分で読んでください。</li>
-<li>山がなくなるか、残り1人になったら終わりです。</li>
+<li>山がなくなるか、残り1人になったら、その局は終わりです。</li>
+<li><b>1局・東風戦・半荘戦。</b>東風戦は東場だけ（4人なら4局）、半荘戦は東場と南場（8局）。点を持ちこして打ち、東家は1局ごとにとなりへ移ります（連荘はありません）。だれかの点がなくなると、その局で終わりです。</li>
+<li><b>オンラインは自分の点棒で打ちます。</b>はじめは50万点。対局が終わったときの点棒を、次の対局に持っていきます。0点になったら、次はまた50万点から。途中で出ても、コンピュータが最後まで打って結果が入ります。</li>
+<li><b>ランク。</b>持っている点棒で決まります。<span id="ranklist"></span></li>
 </ul><button class="gold" id="close">とじる</button></div></section>
 <section id="credits"><div class="box"><h2>クレジット</h2><ul>
 <li><b>声</b>VOICEVOX:麒ヶ島宗麟／VOICEVOX:玄野武宏／VOICEVOX:剣崎雌雄／VOICEVOX:ちび式じい</li>
@@ -67,7 +72,7 @@
 <li><b>3D</b>three.js（MIT）</li>
 <li><b>書体</b>Yuji Boku・Shippori Mincho B1・Zen Kaku Gothic New（SIL OFL 1.1）</li>
 <li><b>作った人</b>くぁくぁ（<a href="https://9qu1.com/" target="_blank" rel="noopener">ほかに作ったもの</a>）</li>
-</ul><p>開かれた回数と遊ばれた回数だけを数えています。部屋の名前や対局の中身は保存していません（部屋がなくなると消えます）。<a href="licenses.txt" target="_blank" rel="noopener">利用しているものの許諾文</a></p><button class="gold" id="whoclose">とじる</button></div></section>
+</ul><p>開かれた回数と遊ばれた回数を数えています。オンラインの点棒と戦績は、この端末が覚えている引き継ぎコードと組にして保存します（名前や対局の中身は保存しません）。名刺を作ると、その画像と名前がサーバーに置かれ、リンクを知っている人はだれでも見られます（最後に作ってから約4か月で消えます）。<a href="licenses.txt" target="_blank" rel="noopener">利用しているものの許諾文</a></p><button class="gold" id="whoclose">とじる</button></div></section>
 <section id="setup"><div class="box"><header><h2></h2><button id="setreset">はじめの設定</button></header><div class="rows"></div><div class="btns"><button class="gold" id="setgo"></button><button id="setback">もどる</button></div></div></section>
 <section id="sound"><div class="box"><h2>音量</h2><div id="mix"></div><div class="btns"><button id="mute"></button><button id="mixreset">はじめの大きさ</button><button class="gold" id="mixclose">とじる</button></div></div></section>
 <div id="idle"><span>代わりにコンピュータが打っています</span><button>自分で打つ</button></div>
@@ -75,7 +80,7 @@
 <section id="sure"></section>
 <div id="netbar">通信が切れました。つなぎ直し中…</div>
 <div id="toast" role="status"></div>
-<script src="socket.io/socket.io.js?v=f3aac98"></script>
-<script type="module" src="js/app.js?v=f3aac98"></script>
+<script src="socket.io/socket.io.js?v=e76fa69"></script>
+<script type="module" src="js/app.js?v=e76fa69"></script>
 </body>
 </html>
