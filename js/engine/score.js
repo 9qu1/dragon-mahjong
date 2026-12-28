@@ -1,6 +1,6 @@
 // 役と点数。龍牌（オールマイティ）は、いちばん高くなるように読みかえる。役は一般的な日本の麻雀と同じ。
-import { DRAGON, isYaochu, isHonor, GREEN, YAOCHU } from "./tiles.js?v=73f041e";
-import { complete } from "./shape.js?v=73f041e";
+import { DRAGON, isYaochu, isHonor, GREEN, YAOCHU } from "./tiles.js?v=c7f18ad";
+import { complete } from "./shape.js?v=c7f18ad";
 
 export const YAKUMAN = 32000;
 /** 翻 → 点（符の計算はしない） */

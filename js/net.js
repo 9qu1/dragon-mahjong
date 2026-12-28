@@ -4,8 +4,8 @@
 //  ・つなぎ始めて返事がないまま止まった接続は、部品（socket.io/socket.io.js）が4秒→8秒→16秒で見切って張り直す
 //  ・マッチングに並んでいる間（queue）も同じ: つなぎ直したら並び直す（卓ができていれば、その席が返ってくる）
 //  ・別の画面に席を取られたら、待機の画面で手で選んでもらう ・切れて1.5秒で帯 ・切れている間の操作は送らずに知らせる
-import { $, note, store } from "./desk.js?v=73f041e";
-import { me } from "./me.js?v=73f041e";
+import { $, note, store } from "./desk.js?v=c7f18ad";
+import { me } from "./me.js?v=c7f18ad";
 const BUILD = document.querySelector('meta[name="build"]')?.content || "", OFF = "📡 つながってから、もう一度押してね";
 const ss = { get: (k) => { try { return sessionStorage.getItem("dm." + k); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem("dm." + k, v); } catch {} }, del: (k) => { try { sessionStorage.removeItem("dm." + k); } catch {} } };
 

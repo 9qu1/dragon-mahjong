@@ -1,5 +1,5 @@
 // ランクの見せ方（紋章・帯・結果の増減）。区切りの点は engine/rank.js
-import { RANKS, rankAt, standing, START } from "../engine/rank.js?v=73f041e";
+import { RANKS, rankAt, standing, START } from "../engine/rank.js?v=c7f18ad";
 const yen = (n) => n.toLocaleString("ja-JP");
 export const emblem = (pts, cls = "rk") => { const r = RANKS[rankAt(pts)]; return `<img class="${cls}" src="img/rank-${r.k}.webp" alt="${r.n}">`; };
 /** 題名の画面・部屋の入口に出す、自分の札 */

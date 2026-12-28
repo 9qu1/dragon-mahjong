@@ -1,7 +1,7 @@
 // コンピュータの打ち方と、人へのおすすめ。「どの役まであと何枚か」×「その役の点」で手のよさを測る。
-import { DRAGON, kindOf, tally, isYaochu, isHonor, isRed, inPlay } from "./tiles.js?v=73f041e";
-import { need, needPairs, needKokushi, needWith, needChuuren, waits } from "./shape.js?v=73f041e";
-import { evaluate, pointsOf } from "./score.js?v=73f041e";
+import { DRAGON, kindOf, tally, isYaochu, isHonor, isRed, inPlay } from "./tiles.js?v=c7f18ad";
+import { need, needPairs, needKokushi, needWith, needChuuren, waits } from "./shape.js?v=c7f18ad";
+import { evaluate, pointsOf } from "./score.js?v=c7f18ad";
 
 /** 手の目ざせる役。[{name, dist: あと何枚でアガりか, value: だいたいの点}]。o: { min: 翻数しばり, tan, seats } */
 export const ruleOf = (g, p) => ({ min: g.minOf(p), tan: g.opt.tan, seats: g.opt.seats });

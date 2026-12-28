@@ -1,6 +1,6 @@
 // 卓の見た目。できごと（events）を1つずつ受けて、牌の置き場所だけを持つ。点や役の計算はしない。
-import { kindOf, DRAGON, sortIds, nameOf } from "../engine/tiles.js?v=73f041e";
-import { makeTile, mini, paint } from "./tile-art.js?v=73f041e";
+import { kindOf, DRAGON, sortIds, nameOf } from "../engine/tiles.js?v=c7f18ad";
+import { makeTile, mini, paint } from "./tile-art.js?v=c7f18ad";
 const $ = (s) => document.querySelector(s);
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export const yen = (n) => n.toLocaleString("ja-JP");

@@ -1,6 +1,6 @@
 // 対局の設定の画面。ひとり用（はじめる前）と、友達との部屋（ホストが変える・ほかの人は見るだけ）で同じものを使う。
 // 項目は engine/options.js の一覧から作る
-import { OPTIONS, listOf, change, defaults } from "../engine/options.js?v=73f041e";
+import { OPTIONS, listOf, change, defaults } from "../engine/options.js?v=c7f18ad";
 const $ = (s) => document.querySelector(s), same = (a, b) => Object.keys(a).every((k) => a[k] === b[k]);
 /** o: { online, get(): 設定, set(次の設定, 項目, 値), edit(): 変えてよいか, go: はじめる（ひとり用だけ） } */
 let now = null;
@@ -19,5 +19,5 @@ function draw() {
 export function initSetup() {
   $("#setup .rows").onclick = (e) => { const b = e.target.closest("button"); if (!b || b.disabled || !now) return; const k = b.dataset.k, v = +b.dataset.v, n = change(now.get(), k, v, now.online); if (n) { now.set(n, k, v); draw(); } };
   $("#setreset").onclick = () => { if (now?.edit()) { now.set(defaults(now.get().seats, now.online)); draw(); } };
-  $("#setgo").onclick = () => { const f = now?.go; closeSetup(); f?.(); }; $("#setback").onclick = closeSetup; $("#setup").onclick = (e) => e.target.id === "setup" && closeSetup();
+  $("#setgo").onclick = () => { const f = now?.go; closeSetup(); f?.(); }; $("#setback").onclick = closeSetup; $("#setup").onclick = (e) => { if (e.target.id === "setup") closeSetup(); };
 }

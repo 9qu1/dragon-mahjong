@@ -1,10 +1,10 @@
 // 名刺: 名前・ランク・点棒・戦績を1枚の絵（1200×630）にする。絵はこの画面の中で描き、「名刺を作る」でサーバーに置いて、X に貼るリンクをもらう
 //  ・X は、リンクを貼ると名刺の絵が大きく出る（リンク先の og:image）。リンクは押す前に用意しておく（押したあとに作ると、スマホで開けない）
 //  ・スマホの「ほかで共有」は、絵のファイルそのものを渡す（共有シート）
-import { $, note, store, esc, DRAGONS } from "./desk.js?v=73f041e";
-import { me, API } from "./me.js?v=73f041e";
-import { RANKS, rankAt } from "./engine/rank.js?v=73f041e";
-import { yen } from "./ui/view.js?v=73f041e";
+import { $, note, store, esc, DRAGONS } from "./desk.js?v=c7f18ad";
+import { me, API } from "./me.js?v=c7f18ad";
+import { RANKS, rankAt } from "./engine/rank.js?v=c7f18ad";
+import { yen } from "./ui/view.js?v=c7f18ad";
 const W = 1200, H = 630, NAME = { kuro: "黒曜", guren: "紅蓮", soukai: "蒼海", hakugin: "白銀" }, RING = { kuro: "#e7a03c", guren: "#ff4628", soukai: "#3c8cff", hakugin: "#d2e1ff" };
 const SITE = "https://9qu1.com/dragon-mahjong/", IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), PHONE = matchMedia("(pointer:coarse)").matches;
 const cache = {}, img = (src) => (cache[src] ??= new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { delete cache[src]; ok(null); }; i.src = src; }));
@@ -66,6 +66,6 @@ export function initCard() {
     $("#cbtns").innerHTML = `${made ? `<a class="gold" id="xpost" href="${esc(`https://x.com/intent/post?${q}`)}" ${PHONE ? "" : `target="_blank" rel="noopener"`}>Xでポスト</a>` : `<button class="gold" id="cagain">もう一度作る</button>`}${IOS && can ? "" : `<a id="csave" href="${urlObj}" download="dragon-mahjong-card.jpg">画像を保存</a>`}${PHONE && can ? `<button id="cshare">${IOS ? "画像を保存・共有" : "ほかで共有"}</button>` : ""}`;
     $("#cnote").textContent = made ? "X では、リンクのところに名刺の画像が大きく出ます。名前や点棒が変わったら、作り直してください" : "リンクは作れませんでしたが、画像は使えます"; const a = $("#cagain"), s = $("#cshare"); if (a) a.onclick = draft; if (s) s.onclick = async () => { try { await navigator.share({ files: [file], text: `${text}\n${made || SITE}` }); } catch {} };
   }
-  $("#card").onclick = (e) => e.target.id === "card" && close();
+  $("#card").onclick = (e) => { if (e.target.id === "card") close(); }; // 「&&」で書くと false が返り、中のリンクや開閉がぜんぶ止まる（2026-12-28「X でポスト」が押せなかった）
   return { open, close, get made() { return made; } };
 }

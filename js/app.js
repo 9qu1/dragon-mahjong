@@ -1,15 +1,15 @@
 // 入口: タイトル・コンピュータ戦の進行（1局・東風戦・半荘戦）・上のボタン。オンラインは online.js
-import { Match } from "./engine/match.js?v=73f041e";
-import { choose, slip, STYLES } from "./engine/ai.js?v=73f041e";
-import { norm, MISS } from "./engine/options.js?v=73f041e";
-import { $, Q, S, store, view, dir, setSeats, pace, wait, show, askMe, result, between, sure, clock, setCalls } from "./desk.js?v=73f041e";
-import { unlock, play, ready } from "./ui/sound.js?v=73f041e";
-import { initMixer } from "./ui/mixer.js?v=73f041e";
-import { initSetup, openSetup, closeSetup } from "./ui/setup.js?v=73f041e";
-import { initOnline } from "./online.js?v=73f041e";
-import { me } from "./me.js?v=73f041e";
-import { plate, table as rankTable } from "./ui/rank.js?v=73f041e";
-import { initCard } from "./card.js?v=73f041e";
+import { Match } from "./engine/match.js?v=c7f18ad";
+import { choose, slip, STYLES } from "./engine/ai.js?v=c7f18ad";
+import { norm, MISS } from "./engine/options.js?v=c7f18ad";
+import { $, Q, S, store, view, dir, setSeats, pace, wait, show, askMe, result, between, sure, clock, setCalls } from "./desk.js?v=c7f18ad";
+import { unlock, play, ready } from "./ui/sound.js?v=c7f18ad";
+import { initMixer } from "./ui/mixer.js?v=c7f18ad";
+import { initSetup, openSetup, closeSetup } from "./ui/setup.js?v=c7f18ad";
+import { initOnline } from "./online.js?v=c7f18ad";
+import { me } from "./me.js?v=c7f18ad";
+import { plate, table as rankTable } from "./ui/rank.js?v=c7f18ad";
+import { initCard } from "./card.js?v=c7f18ad";
 
 const ME = 0, ALL = S.who; let opt = norm(store.get("opt", null)); if (Q.has("opt")) try { opt = norm(JSON.parse(Q.get("opt"))); } catch {}
 const ai = (g, s) => slip(g, s, choose(g, s, STYLES[S.who[s].id] || STYLES.soukai), MISS[g.opt.cpu]);
@@ -49,8 +49,8 @@ const mine = () => ($("#mine").innerHTML = plate(me.data)); me.on(mine); mine();
 // ---- ボタン ----
 initSetup(); $("#ranklist").innerHTML = rankTable(); $("#play").onclick = setup; $("#nocall").onclick = () => setCalls(true); $("#friends").onclick = () => { unlock(); online.open(); }; $("#match").onclick = () => { unlock(); online.openMatch(); }; $("#mine").onclick = $("#tocard").onclick = () => { unlock(); card.open(); };
 $("#quit").onclick = async () => { if (S.online) return online.quit(); if (await sure("対局をやめて、タイトルにもどりますか？", "やめる", "つづける")) home(); };
-const sheet = (on) => $("#rules").classList.toggle("on", on); $("#how").onclick = $("#help").onclick = () => { unlock(); sheet(true); }; $("#close").onclick = () => sheet(false); $("#rules").onclick = (e) => e.target.id === "rules" && sheet(false);
-const who = (on) => $("#credits").classList.toggle("on", on); $("#who").onclick = () => who(true); $("#whoclose").onclick = () => who(false); $("#credits").onclick = (e) => e.target.id === "credits" && who(false);
+const sheet = (on) => $("#rules").classList.toggle("on", on); $("#how").onclick = $("#help").onclick = () => { unlock(); sheet(true); }; $("#close").onclick = () => sheet(false); $("#rules").onclick = (e) => { if (e.target.id === "rules") sheet(false); };
+const who = (on) => $("#credits").classList.toggle("on", on); $("#who").onclick = () => who(true); $("#whoclose").onclick = () => who(false); $("#credits").onclick = (e) => { if (e.target.id === "credits") who(false); };
 const ui = () => { $("#spd").textContent = `はやさ ${store.get("speed", 1)}`; $("#tip").textContent = S.tips ? "おすすめ あり" : "おすすめ なし"; };
 $("#spd").onclick = () => { const v = store.get("speed", 1); S.speed = v >= 2 ? 1 : v + 0.5; store.set("speed", S.speed); ui(); }; initMixer(); $("#tip").onclick = () => { S.tips = !S.tips; store.set("tips", S.tips); ui(); };
 addEventListener("pointerdown", unlock); // 読み込み直して卓にもどった人も、どこかを押せば音が出る

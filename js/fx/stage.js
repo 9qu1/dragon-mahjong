@@ -1,5 +1,5 @@
 // 龍・火の粉・光の輪を描く舞台。画面のピクセルと同じ座標（左上が 0,0）で指示できる。
-import * as THREE from "./three.js?v=73f041e";
+import * as THREE from "./three.js?v=c7f18ad";
 
 // 光の足し算。透明な画面に重ねるので、色だけ足して透明度は書かない（書くと黒い粒や板になる）
 const LIGHT = { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor };

@@ -1,14 +1,14 @@
 // コンピュータ戦とオンラインで共通の部分: 卓・ヒント・できごとの見せ方・結果
-import { choose, STYLES, plans, ruleOf, tenpaiInfo, unseen, hotTiles } from "./engine/ai.js?v=73f041e";
-import { kindOf, tally, DRAGON, isRed } from "./engine/tiles.js?v=73f041e";
-import { labelOf } from "./engine/options.js?v=73f041e";
-import { change as rankChange } from "./ui/rank.js?v=73f041e";
-import { rankAt } from "./engine/rank.js?v=73f041e";
-import { rankOf } from "./engine/score.js?v=73f041e";
-import { installTiles, mini } from "./ui/tile-art.js?v=73f041e";
-import { View, sleep, yen } from "./ui/view.js?v=73f041e";
-import { Director } from "./ui/director.js?v=73f041e";
-import { play } from "./ui/sound.js?v=73f041e";
+import { choose, STYLES, plans, ruleOf, tenpaiInfo, unseen, hotTiles } from "./engine/ai.js?v=c7f18ad";
+import { kindOf, tally, DRAGON, isRed } from "./engine/tiles.js?v=c7f18ad";
+import { labelOf } from "./engine/options.js?v=c7f18ad";
+import { change as rankChange } from "./ui/rank.js?v=c7f18ad";
+import { rankAt } from "./engine/rank.js?v=c7f18ad";
+import { rankOf } from "./engine/score.js?v=c7f18ad";
+import { installTiles, mini } from "./ui/tile-art.js?v=c7f18ad";
+import { View, sleep, yen } from "./ui/view.js?v=c7f18ad";
+import { Director } from "./ui/director.js?v=c7f18ad";
+import { play } from "./ui/sound.js?v=c7f18ad";
 
 export const $ = (s) => document.querySelector(s), Q = new URLSearchParams(location.search);
 export const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem("dm." + k)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem("dm." + k, JSON.stringify(v)); } catch {} }, del: (k) => { try { localStorage.removeItem("dm." + k); } catch {} } };

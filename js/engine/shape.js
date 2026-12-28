@@ -1,5 +1,5 @@
 // 形の計算: 「あと何枚で目当ての形になるか」。龍牌（オールマイティ）は足りない1枚の代わりになる。
-import { isYaochu, GREEN, YAOCHU, DRAGON, inPlay } from "./tiles.js?v=73f041e";
+import { isYaochu, GREEN, YAOCHU, DRAGON, inPlay } from "./tiles.js?v=c7f18ad";
 const INF = 99;
 
 // 1色ぶん（9枚）の表: 面子 m 個・雀頭 p 個を作るのに足りない枚数。allow は使ってよい数字、runs は順子を使ってよいか
