@@ -1,5 +1,5 @@
 // 音量の画面: 音の種類ごとのつまみ。はなすと、その音が試しに鳴る
-import { MIX, mix, setMix, setMute, resetMix, tryOut, unlock } from "./sound.js?v=e76fa69";
+import { MIX, mix, setMix, setMute, resetMix, tryOut, unlock } from "./sound.js?v=73f041e";
 const $ = (s) => document.querySelector(s);
 export function initMixer() {
   const box = $("#mix"), rows = [{ k: "all", t: "全体" }, ...MIX];

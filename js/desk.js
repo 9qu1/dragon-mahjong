@@ -1,14 +1,14 @@
 // コンピュータ戦とオンラインで共通の部分: 卓・ヒント・できごとの見せ方・結果
-import { choose, STYLES, plans, ruleOf, tenpaiInfo, unseen, hotTiles } from "./engine/ai.js?v=e76fa69";
-import { kindOf, tally, DRAGON, isRed } from "./engine/tiles.js?v=e76fa69";
-import { labelOf } from "./engine/options.js?v=e76fa69";
-import { change as rankChange } from "./ui/rank.js?v=e76fa69";
-import { rankAt } from "./engine/rank.js?v=e76fa69";
-import { rankOf } from "./engine/score.js?v=e76fa69";
-import { installTiles, mini } from "./ui/tile-art.js?v=e76fa69";
-import { View, sleep, yen } from "./ui/view.js?v=e76fa69";
-import { Director } from "./ui/director.js?v=e76fa69";
-import { play } from "./ui/sound.js?v=e76fa69";
+import { choose, STYLES, plans, ruleOf, tenpaiInfo, unseen, hotTiles } from "./engine/ai.js?v=73f041e";
+import { kindOf, tally, DRAGON, isRed } from "./engine/tiles.js?v=73f041e";
+import { labelOf } from "./engine/options.js?v=73f041e";
+import { change as rankChange } from "./ui/rank.js?v=73f041e";
+import { rankAt } from "./engine/rank.js?v=73f041e";
+import { rankOf } from "./engine/score.js?v=73f041e";
+import { installTiles, mini } from "./ui/tile-art.js?v=73f041e";
+import { View, sleep, yen } from "./ui/view.js?v=73f041e";
+import { Director } from "./ui/director.js?v=73f041e";
+import { play } from "./ui/sound.js?v=73f041e";
 
 export const $ = (s) => document.querySelector(s), Q = new URLSearchParams(location.search);
 export const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem("dm." + k)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem("dm." + k, JSON.stringify(v)); } catch {} }, del: (k) => { try { localStorage.removeItem("dm." + k); } catch {} } };
@@ -99,6 +99,6 @@ export function result(sum, btns, foot = "") {
   const O = S.game.opt, bk = `best.${O.seats}.${O.points}`, rank = sum.rank, me = S.me, my = rank.indexOf(me) + 1, p = sum.p[me], best = p.best, rec = store.get(bk, bk === "best.4.150000" ? store.get("best", 0) : 0), own = S.online && O.carry && sum.start, nb = !own && p.points > rec; if (nb) store.set(bk, p.points); store.set("games", store.get("games", 0) + 1);
   $("#result").innerHTML = `<div class="box"><h2 class="r${my}">${p.out ? "撃沈" : my + "<small>位</small>"}</h2>${own ? rankChange(sum.start[me], Math.max(0, p.points)) : ""}${board(sum)}
   <dl><div><dt>アガり</dt><dd>${p.wins}<small>回</small></dd></div><div><dt>役満</dt><dd>${p.ym}<small>回</small></dd></div>${own ? `<div><dt>最高の連龍</dt><dd>${p.combo}<small>連</small></dd></div>` : `<div><dt>自己ベスト<br><small>${O.seats}人・${labelOf("points", O.points)}</small></dt><dd>${yen(Math.max(rec, p.points))}${nb && rec ? "<em>更新</em>" : ""}</dd></div>`}</dl>
-  ${best ? `<p class="bestw">いちばん高かったアガり<br><b>${best.list.map((y) => y.name + (y.han > 1 && /ドラ|龍/.test(y.name) ? y.han : "")).slice(0, 6).join("・")}</b> ${rankOf(best)} ${yen(best.points)}点</p>` : ""}<p class="adv">${advice(p, my === 1)}</p>${foot}<div class="btns">${btns}</div></div>`;
+  ${best ? `<p class="bestw">いちばん高かったアガり<br><b>${best.list.map((y) => y.name + (y.han > 1 && /ドラ|龍/.test(y.name) ? y.han : "")).slice(0, 6).join("・")}</b> <span>${rankOf(best)} ${yen(best.points)}点</span></p>` : ""}<p class="adv">${advice(p, my === 1)}</p>${foot}<div class="btns">${btns}</div></div>`;
   if (own && rankAt(Math.max(0, p.points)) > rankAt(sum.start[me])) play("yakuman", { gain: 0.45 }); $("#result").classList.add("on"); window.__result = { my, sunk: p.out, wins: p.wins, ym: p.ym, points: p.points };
 }

@@ -1,8 +1,8 @@
 // 演出の進行。できごとに合わせて、龍・文字・絵・音を順に出す。
-import { Stage, Dragon, makePath, loopPath, loadTextures, COLORS } from "../fx/stage.js?v=e76fa69";
-import { rankOf } from "../engine/score.js?v=e76fa69";
-import { play } from "./sound.js?v=e76fa69";
-import { sleep, yen, mini } from "./view.js?v=e76fa69";
+import { Stage, Dragon, makePath, loopPath, loadTextures, COLORS } from "../fx/stage.js?v=73f041e";
+import { rankOf } from "../engine/score.js?v=73f041e";
+import { play } from "./sound.js?v=73f041e";
+import { sleep, yen, mini } from "./view.js?v=73f041e";
 const $ = (s) => document.querySelector(s);
 const ART = [["四暗刻", "suuankou"], ["国士", "kokushi"], ["大三元", "sangen"], ["字一色", "tsuuiisou"], ["緑一色", "ryuuiisou"], ["清老頭", "chinroutou"], ["九蓮", "chuuren"], ["四喜", "suushi"], ["四槓子", "suukantsu"], ["天和", "tenhou"], ["地和", "tenhou"]];
 const artOf = (n) => ART.find(([k]) => n.includes(k))?.[1];

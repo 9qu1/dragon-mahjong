@@ -1,13 +1,13 @@
 // オンライン: 友達の部屋・マッチング（知らない人と）の画面と、サーバーから届く対局を順に見せる係。点や手の計算はサーバー側
-import { $, S, esc, store, view, dir, setSeats, pace, show, askMe, result, between, sure, note, clock, setCalls, DRAGONS, lockedHint } from "./desk.js?v=e76fa69";
-import { brief, listOf, OPTIONS } from "./engine/options.js?v=e76fa69";
-import { RANKS, rankAt } from "./engine/rank.js?v=e76fa69";
-import { me } from "./me.js?v=e76fa69";
-import { plate, gauge, emblem } from "./ui/rank.js?v=e76fa69";
-import { openSetup, closeSetup, refreshSetup } from "./ui/setup.js?v=e76fa69";
-import { makeMirror, applyState } from "./engine/mirror.js?v=e76fa69";
-import { sleep, yen } from "./ui/view.js?v=e76fa69";
-import { createClient } from "./net.js?v=e76fa69";
+import { $, S, esc, store, view, dir, setSeats, pace, show, askMe, result, between, sure, note, clock, setCalls, DRAGONS, lockedHint } from "./desk.js?v=73f041e";
+import { brief, listOf, OPTIONS } from "./engine/options.js?v=73f041e";
+import { RANKS, rankAt } from "./engine/rank.js?v=73f041e";
+import { me } from "./me.js?v=73f041e";
+import { plate, gauge, emblem } from "./ui/rank.js?v=73f041e";
+import { openSetup, closeSetup, refreshSetup } from "./ui/setup.js?v=73f041e";
+import { makeMirror, applyState } from "./engine/mirror.js?v=73f041e";
+import { sleep, yen } from "./ui/view.js?v=73f041e";
+import { createClient } from "./net.js?v=73f041e";
 
 const FAST = +new URLSearchParams(location.search).get("speed"); // 試験用の早送り（部屋に入ると住所が変わるので、はじめに読んでおく）
 const LENS = listOf(OPTIONS.find((o) => o.k === "len"), true);

@@ -1,6 +1,6 @@
 // 対局の設定の画面。ひとり用（はじめる前）と、友達との部屋（ホストが変える・ほかの人は見るだけ）で同じものを使う。
 // 項目は engine/options.js の一覧から作る
-import { OPTIONS, listOf, change, defaults } from "../engine/options.js?v=e76fa69";
+import { OPTIONS, listOf, change, defaults } from "../engine/options.js?v=73f041e";
 const $ = (s) => document.querySelector(s), same = (a, b) => Object.keys(a).every((k) => a[k] === b[k]);
 /** o: { online, get(): 設定, set(次の設定, 項目, 値), edit(): 変えてよいか, go: はじめる（ひとり用だけ） } */
 let now = null;

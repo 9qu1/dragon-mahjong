@@ -1,11 +1,11 @@
 // 1局の進行。画面もコンピュータも、ここの legal(席) を見て act(席, 手) を呼ぶだけ。
 // 決まり: フリテンなし・親の区別なし。アガっても続く（アガった人は手が固定＝龍化）。人数・チー・ドラ・しばりなどは options.js の設定しだい。
 // 山がなくなるか、残り1人になったら終わり。
-import { DRAGON, PEI, kindOf, tally, sortIds, rng, isRed, inPlay } from "./tiles.js?v=e76fa69";
-import { waits, complete } from "./shape.js?v=e76fa69";
-import { evaluate, pointsOf } from "./score.js?v=e76fa69";
-import { deal } from "./deal.js?v=e76fa69";
-import { norm } from "./options.js?v=e76fa69";
+import { DRAGON, PEI, kindOf, tally, sortIds, rng, isRed, inPlay } from "./tiles.js?v=73f041e";
+import { waits, complete } from "./shape.js?v=73f041e";
+import { evaluate, pointsOf } from "./score.js?v=73f041e";
+import { deal } from "./deal.js?v=73f041e";
+import { norm } from "./options.js?v=73f041e";
 
 export class Game {
   constructor({ seed = (Math.random() * 2 ** 32) >>> 0, points, dealer = 0, round = 27, opt } = {}) { // points: 全員同じ数か、席ごとのならび / round: 場の風（27東・28南）

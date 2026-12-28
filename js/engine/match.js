@@ -1,8 +1,8 @@
 // 1局・東風戦・半荘戦。局をつなげる係: 1局ごとに Game を作り、点を持ちこして、東家をとなりへ移す（連荘はなし）。
 // 終わり: 決めた局数を打ち終えたとき／だれかの点がなくなった局の終わり（「つづける」の設定では、最後まで打つ）
-import { Game } from "./game.js?v=e76fa69";
-import { summary } from "./summary.js?v=e76fa69";
-import { handsOf } from "./options.js?v=e76fa69";
+import { Game } from "./game.js?v=73f041e";
+import { summary } from "./summary.js?v=73f041e";
+import { handsOf } from "./options.js?v=73f041e";
 
 export const handName = (i, seats) => "東南"[(i / seats) | 0] + "一二三四"[i % seats] + "局";
 

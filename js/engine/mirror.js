@@ -1,7 +1,7 @@
 // オンライン用: サーバーから届いた「自分に見える分」だけで作る対局の写し。
 // Game と同じ legal() や choose() がそのまま使える（自分の席の分だけ正しい）。ほかの人の手は裏向き＝マイナスの番号。
-import { Game } from "./game.js?v=e76fa69";
-import { norm } from "./options.js?v=e76fa69";
+import { Game } from "./game.js?v=73f041e";
+import { norm } from "./options.js?v=73f041e";
 
 /** サーバー側: 席 i の様子を、席 to の人に見える分だけにする */
 export function seatFor(g, i, to) {

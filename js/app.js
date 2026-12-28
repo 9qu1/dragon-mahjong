@@ -1,15 +1,15 @@
 // 入口: タイトル・コンピュータ戦の進行（1局・東風戦・半荘戦）・上のボタン。オンラインは online.js
-import { Match } from "./engine/match.js?v=e76fa69";
-import { choose, slip, STYLES } from "./engine/ai.js?v=e76fa69";
-import { norm, MISS } from "./engine/options.js?v=e76fa69";
-import { $, Q, S, store, view, dir, setSeats, pace, wait, show, askMe, result, between, sure, clock, setCalls } from "./desk.js?v=e76fa69";
-import { unlock, play, ready } from "./ui/sound.js?v=e76fa69";
-import { initMixer } from "./ui/mixer.js?v=e76fa69";
-import { initSetup, openSetup, closeSetup } from "./ui/setup.js?v=e76fa69";
-import { initOnline } from "./online.js?v=e76fa69";
-import { me } from "./me.js?v=e76fa69";
-import { plate, table as rankTable } from "./ui/rank.js?v=e76fa69";
-import { initCard } from "./card.js?v=e76fa69";
+import { Match } from "./engine/match.js?v=73f041e";
+import { choose, slip, STYLES } from "./engine/ai.js?v=73f041e";
+import { norm, MISS } from "./engine/options.js?v=73f041e";
+import { $, Q, S, store, view, dir, setSeats, pace, wait, show, askMe, result, between, sure, clock, setCalls } from "./desk.js?v=73f041e";
+import { unlock, play, ready } from "./ui/sound.js?v=73f041e";
+import { initMixer } from "./ui/mixer.js?v=73f041e";
+import { initSetup, openSetup, closeSetup } from "./ui/setup.js?v=73f041e";
+import { initOnline } from "./online.js?v=73f041e";
+import { me } from "./me.js?v=73f041e";
+import { plate, table as rankTable } from "./ui/rank.js?v=73f041e";
+import { initCard } from "./card.js?v=73f041e";
 
 const ME = 0, ALL = S.who; let opt = norm(store.get("opt", null)); if (Q.has("opt")) try { opt = norm(JSON.parse(Q.get("opt"))); } catch {}
 const ai = (g, s) => slip(g, s, choose(g, s, STYLES[S.who[s].id] || STYLES.soukai), MISS[g.opt.cpu]);

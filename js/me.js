@@ -1,6 +1,6 @@
 // オンラインの自分: 引き継ぎコード（この端末で作って覚える）と、サーバーにある点棒・戦績。名前は端末の中だけ
-import { store } from "./desk.js?v=e76fa69";
-import { START } from "./engine/rank.js?v=e76fa69";
+import { store } from "./desk.js?v=73f041e";
+import { START } from "./engine/rank.js?v=73f041e";
 const ABC = "ABCDEFGHJKLMNPRSTUVWXYZ23456789", META = document.querySelector('meta[name="cfio-endpoint"]')?.content.replace(/\/$/, "") || "";
 /** 通信の住所（手元では同じ場所） */
 export const API = META && META !== location.origin && !/^(localhost|127\.|192\.168\.|10\.|\[)/.test(location.hostname) ? META : "";

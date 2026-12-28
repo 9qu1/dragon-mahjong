@@ -1,10 +1,10 @@
 // 名刺: 名前・ランク・点棒・戦績を1枚の絵（1200×630）にする。絵はこの画面の中で描き、「名刺を作る」でサーバーに置いて、X に貼るリンクをもらう
 //  ・X は、リンクを貼ると名刺の絵が大きく出る（リンク先の og:image）。リンクは押す前に用意しておく（押したあとに作ると、スマホで開けない）
 //  ・スマホの「ほかで共有」は、絵のファイルそのものを渡す（共有シート）
-import { $, note, store, esc, DRAGONS } from "./desk.js?v=e76fa69";
-import { me, API } from "./me.js?v=e76fa69";
-import { RANKS, rankAt } from "./engine/rank.js?v=e76fa69";
-import { yen } from "./ui/view.js?v=e76fa69";
+import { $, note, store, esc, DRAGONS } from "./desk.js?v=73f041e";
+import { me, API } from "./me.js?v=73f041e";
+import { RANKS, rankAt } from "./engine/rank.js?v=73f041e";
+import { yen } from "./ui/view.js?v=73f041e";
 const W = 1200, H = 630, NAME = { kuro: "黒曜", guren: "紅蓮", soukai: "蒼海", hakugin: "白銀" }, RING = { kuro: "#e7a03c", guren: "#ff4628", soukai: "#3c8cff", hakugin: "#d2e1ff" };
 const SITE = "https://9qu1.com/dragon-mahjong/", IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), PHONE = matchMedia("(pointer:coarse)").matches;
 const cache = {}, img = (src) => (cache[src] ??= new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { delete cache[src]; ok(null); }; i.src = src; }));
@@ -33,7 +33,7 @@ async function jpeg(c) { for (let q = 0.92; ; q -= 0.08) { const b = await new P
 const b64 = (b) => new Promise((ok) => { const f = new FileReader(); f.onload = () => ok(String(f.result).split(",")[1]); f.readAsDataURL(b); });
 
 export function initCard() {
-  const box = $("#card .box"); let n = 0, made = null, blob = null, urlObj = "";
+  const box = $("#card .box"); let n = 0, made = null, blob = null, urlObj = "", busy = false, fresh = null; // busy: 作っている途中／fresh: 開いたときの点棒の読み直し
   const val = () => ({ name: clean($("#cname").value, 8), say: clean($("#csay").value, 20), dragon: store.get("face", "kuro"), d: me.data });
   function open() {
     if (!DRAGONS.includes(store.get("face", "kuro"))) store.del("face"); $("#card").classList.add("on"); made = null;
@@ -47,18 +47,19 @@ export function initCard() {
     $("#cname").oninput = $("#csay").oninput = edit; box.querySelector(".faces").onclick = (e) => { const b = e.target.closest("button"); if (b) { store.set("face", b.dataset.d); draft(); } }; $("#cardclose").onclick = close;
     $("#keycopy").onclick = async () => { try { await navigator.clipboard.writeText(me.key.match(/.{4}/g).join("-")); note("引き継ぎコードをコピーしました"); } catch { note("コピーできませんでした。書き写してください"); } };
     $("#keyuse").onclick = async () => { const b = $("#keyuse"); b.disabled = true; const r = await me.use($("#keyin").value); b.disabled = false; note({ ok: "引き継ぎました。この端末でも同じ点棒で打てます", none: "このコードの点棒は見つかりませんでした", net: "📡 つながりませんでした。もう一度押してね", bad: "引き継ぎコードは16文字です。もう一度確かめてね" }[r], 4500); if (r === "ok") open(); };
-    draft(); if (me.data.known) me.refresh().then((r) => { if (r?.me && $("#card").classList.contains("on") && !made) draft(); });
+    draft(); fresh = me.data.known ? me.refresh().then((r) => { if (r?.me && $("#card").classList.contains("on") && !busy && made === null) draft(); }) : null; // 作っている途中と、作ったあとは、描き直さない（作るのが取り消されてしまう）
   }
   const close = () => { $("#card").classList.remove("on"); n++; };
   /** 直している間の見本。「作る」を押すまで、サーバーには何も送らない */
   async function draft() {
-    const id = ++n; made = null; blob = null; for (const b of box.querySelectorAll(".faces button")) b.setAttribute("aria-pressed", b.dataset.d === store.get("face", "kuro")); box.querySelector(".cardview img").hidden = true; box.querySelector("canvas").hidden = false;
+    const id = ++n; made = null; blob = null; busy = false; for (const b of box.querySelectorAll(".faces button")) b.setAttribute("aria-pressed", b.dataset.d === store.get("face", "kuro")); box.querySelector(".cardview img").hidden = true; box.querySelector("canvas").hidden = false;
     $("#cbtns").innerHTML = `<button class="gold" id="cmake">名刺を作る</button>`; $("#cnote").textContent = "作ると、名刺の画像がサーバーに置かれ、X に貼れるリンクができます"; $("#cmake").onclick = make; const c = document.createElement("canvas"); await paint(c, val()); if (id !== n) return; const v = box.querySelector("canvas"); v.getContext("2d").drawImage(c, 0, 0);
   }
   async function make() {
-    const v = val(), b = $("#cmake"), id = ++n; if (!v.name) { note("名前を入れてね"); $("#cname").focus(); return; } b.disabled = true; b.textContent = "作っています…"; const c = document.createElement("canvas"); await paint(c, v); blob = await jpeg(c); if (id !== n) return; if (!blob) { b.disabled = false; b.textContent = "名刺を作る"; return note("画像を作れませんでした。もう一度押してね"); }
+    const v = val(), b = $("#cmake"), id = ++n; if (!v.name) { note("名前を入れてね"); $("#cname").focus(); return; } busy = true; b.disabled = true; b.textContent = "作っています…"; await Promise.race([fresh, new Promise((ok) => setTimeout(ok, 4000))]); if (id !== n) return; v.d = me.data; // 読み直しの返事を待って、いちばん新しい点棒で作る
+    const c = document.createElement("canvas"); await paint(c, v); blob = await jpeg(c); if (id !== n) return; if (!blob) { busy = false; b.disabled = false; b.textContent = "名刺を作る"; return note("画像を作れませんでした。もう一度押してね"); }
     let r = null; try { const a = new AbortController(), t = setTimeout(() => a.abort(), 15000); const q = await fetch(API + "/api/card", { method: "POST", body: JSON.stringify({ key: me.key, name: v.name, img: await b64(blob) }), signal: a.signal }); clearTimeout(t); r = await q.json(); } catch {} if (id !== n) return;
-    made = r?.ok ? r.url : ""; URL.revokeObjectURL(urlObj); urlObj = URL.createObjectURL(blob); const im = box.querySelector(".cardview img"); im.src = urlObj; im.hidden = false; box.querySelector("canvas").hidden = true; buttons(v); if (!made) note(r?.error || "📡 X 用のリンクを作れませんでした。画像の保存はできます", 5000);
+    busy = false; made = r?.ok ? r.url : ""; URL.revokeObjectURL(urlObj); urlObj = URL.createObjectURL(blob); const im = box.querySelector(".cardview img"); im.src = urlObj; im.hidden = false; box.querySelector("canvas").hidden = true; buttons(v); if (!made) note(r?.error || "📡 X 用のリンクを作れませんでした。画像の保存はできます", 5000);
   }
   function buttons(v) {
     const rank = RANKS[rankAt(v.d.pts)].n, text = `ドラゴン麻雀の名刺を作りました。\n${rank}／点棒 ${yen(v.d.pts)}点\n#ドラゴン麻雀`, file = new File([blob], "dragon-mahjong-card.jpg", { type: "image/jpeg" }), can = !!navigator.canShare?.({ files: [file] }), q = `text=${encodeURIComponent(text)}&url=${encodeURIComponent(made || SITE)}`;
